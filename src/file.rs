@@ -8,7 +8,12 @@ impl Printer {
             self.word(shebang.clone());
             self.hardbreak();
         }
-        self.inner_attrs(&file.attrs);
+
+        if !file.attrs.is_empty() {
+            self.inner_attrs(&file.attrs);
+            self.hardbreak();
+        }
+
         for item in &file.items {
             self.item(item);
         }

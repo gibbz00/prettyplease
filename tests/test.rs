@@ -49,3 +49,22 @@ fn test_parenthesize_match_guard() {
         "},
     );
 }
+
+#[test]
+fn test_file_attrs_separation() {
+    let file = syn::parse_quote! {
+        #![allow(missing_docs)]
+
+        mod temp {}
+    };
+
+    let pretty = prettyplease::unparse(&file);
+
+    let expected = indoc! {"
+        #![allow(missing_docs)]
+
+        mod temp {}
+    "};
+
+    assert_eq!(pretty, expected);
+}
